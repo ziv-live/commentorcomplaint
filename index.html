@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommentOrComplaint: file a complaint about any vendor or website</title>
+<meta name="description" content="Look up any vendor or website and file a comment or complaint. We print you a receipt, then shred it. Nothing is ever stored or sent. Not even to us.">
+<link rel="canonical" href="https://commentorcomplaint.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffd23f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CommentOrComplaint.com">
+<meta property="og:url" content="https://commentorcomplaint.com/">
+<meta property="og:title" content="Every vendor in the world. Zero complaints on file.">
+<meta property="og:description" content="File a comment or complaint about any vendor or website. We print you a receipt, then shred it. Nothing is stored or sent.">
+<meta property="og:image" content="https://commentorcomplaint.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CommentOrComplaint.com: every vendor in the world, zero complaints on file, beside a shredder eating a complaint form">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Every vendor in the world. Zero complaints on file.">
+<meta name="twitter:description" content="File a comment or complaint about any vendor or website. We print you a receipt, then shred it. Nothing is stored or sent.">
+<meta name="twitter:image" content="https://commentorcomplaint.com/img/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CommentOrComplaint.com","url":"https://commentorcomplaint.com/","description":"A satirical complaint department. Look up any vendor, file a comment or complaint, and watch it get purged. No data is collected."}</script>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top">CommentOr<b>Complaint</b>.com</a>
+ <a class="hide-m" href="#lookup">Look up a vendor</a>
+ <a class="hide-m" href="#pricing">Pricing</a>
+ <a class="hide-m" href="#faq">FAQ</a>
+ <a class="hide-m" href="privacy-policy.html">Privacy</a>
+ <a class="button" href="#file">File a complaint</a>
+</div></nav>
+
+<header class="hero yellow band" id="top"><div class="wrap">
+ <h1><span>Every vendor in the world.</span> <span>Every website on the internet.</span> <span class="zero-line">Zero complaints on file.</span></h1>
+<div class="pitch">
+ <section id="lookup">
+  <p class="promise">Our commitment to protecting your privacy is so absolute that we'll never see your complaint. Nobody will.</p>
+  <p class="lead">Look up any vendor or website, or file a comment or complaint about them.</p>
+  <form class="look" id="lookForm" autocomplete="off">
+   <label for="q" class="sr">Vendor or website</label>
+   <input id="q" placeholder="Any vendor or website" required>
+   <button>Look up</button>
+  </form>
+  <ul id="steps" aria-live="polite"></ul>
+  <div id="result" aria-live="polite"><strong id="rCount">0 complaints</strong><p id="rText"></p><div class="actions"><a class="button on-black" id="rExport" href="export-results.html">Export these results</a><button type="button" class="on-black" id="qShare">Share</button></div></div>
+ </section>
+ <div class="react">
+  <div class="react-row">
+   <button type="button" id="rThumb" aria-pressed="false" aria-label="Thumbs up"><span class="emoji" aria-hidden="true">👍</span><b>0</b></button>
+   <button type="button" id="rHeart" aria-pressed="false" aria-label="Heart"><span class="emoji" aria-hidden="true">❤️</span><b>0</b></button>
+   <button type="button" id="rLol" aria-pressed="false" aria-label="Rolling on the floor laughing"><span class="emoji" aria-hidden="true">🤣</span><b>0</b></button>
+   <button type="button" id="rWow" aria-pressed="false" aria-label="Shocked"><span class="emoji" aria-hidden="true">😮</span><b>0</b></button>
+   <button type="button" id="rSad" aria-pressed="false" aria-label="Sad"><span class="emoji" aria-hidden="true">😢</span><b>0</b></button>
+  </div>
+  <p>Only you can see these. They vanish when you refresh.</p>
+ </div>
+</div>
+<div class="art">
+  <img src="img/shredder.png" width="800" height="840" alt="A desk shredder called the Purge-O-Matic, halfway through eating a complaint form">
+ </div>
+</div></header>
+
+<section class="stats band" aria-label="Our numbers"><div class="wrap">
+ <div class="stat live"><b id="nFiled">0</b><span>Complaints you filed this visit</span></div>
+ <div class="stat"><b>0</b><span>Complaints we have on file</span></div>
+ <div class="stat"><b>0</b><span>Bytes sent to our server</span></div>
+ <div class="stat"><b>0</b><span>Vendors notified of anything</span></div>
+</div></section>
+
+<section class="intake yellow band" id="file"><div class="wrap">
+ <div class="how">
+  <h2>How it works</h2>
+  <ol>
+   <li>You fill in the form, in as much detail as you like.</li>
+   <li>We print you a receipt, so you know it happened.</li>
+   <li>We redact it, shred it, and forget it, right here in your browser.</li>
+  </ol>
+ </div>
+ <div class="desk">
+ <form class="sheet" id="intake" autocomplete="off">
+  <div><label for="fName">Your name</label><input id="fName" placeholder="Optional, and pointless"></div>
+  <div><label for="fEmail">Email for follow-up <span class="hint">(there will be none)</span></label><input id="fEmail" type="text" inputmode="email" autocomplete="off" placeholder="you@example.com"></div>
+  <div class="full"><label for="fVendor">Vendor or website</label><input id="fVendor" placeholder="Who wronged, delighted, or whelmed?"></div>
+  <div class="full"><span class="label" id="kindLabel">This is a</span>
+   <div class="kind" role="radiogroup" aria-labelledby="kindLabel">
+    <label><input type="radio" name="kind" id="kComment" value="Comment"> Comment</label>
+    <label><input type="radio" name="kind" id="kComplaint" value="Complaint" checked> Complaint</label>
+    <label><input type="radio" name="kind" id="kBoth" value="Comment-plaint"> Bit of both</label>
+   </div>
+  </div>
+  <div class="full"><label for="fSev">How upset are you?</label><input id="fSev" type="range" min="1" max="10" value="7" aria-describedby="sevOut"><div class="sevread" aria-live="polite"><b id="sevNum">7/10</b><span id="sevOut"></span></div></div>
+  <div class="full"><label for="fWhat">Tell us everything</label><textarea id="fWhat" placeholder="Dates, order numbers, the name of the person who put you on hold. Be thorough. It won't matter."></textarea></div>
+  <label class="ack full" for="fAck"><input type="checkbox" id="fAck" required> I understand my submission will be purged the moment I submit it and that nobody, anywhere, will ever read it.</label>
+  <div class="full"><button id="submitBtn">Submit for immediate deletion</button></div>
+ </form>
+ <aside class="machine">
+  <div class="feed">
+  <div id="receipt" aria-live="polite">
+   <h3>INTAKE RECEIPT · Case #000000</h3>
+   <dl id="rList"><dt>Filed</dt><dd>—</dd><dt>Vendor</dt><dd>—</dd><dt>Type</dt><dd>—</dd><dt>Severity</dt><dd>—</dd><dt>Details</dt><dd>—</dd></dl>
+   <div class="stamp" id="stamp">PURGED</div>
+   <div class="foot" id="rFoot">Status: awaiting your submission.</div>
+  </div>
+  </div>
+  <div class="slot" aria-hidden="true">PURGE-O-MATIC<i class="light"></i></div>
+  <div class="bin" id="bin" aria-hidden="true"></div>
+  <div class="shared" id="shared"><button type="button" id="rShare">Share your purge</button><p id="shareCount" role="status">Shared with 0 people.</p></div>
+ </aside>
+ </div>
+</div></section>
+
+<section class="pricing band" id="pricing"><div class="wrap">
+ <h2>Simple, transparent pricing</h2>
+ <p class="lead">Every plan includes unlimited complaints, instant deletion, and zero storage.<br><b>No credit card required. No credit card accepted.</b></p>
+ <div class="tiers">
+  <div class="tier">
+   <h3>Free</h3>
+   <div class="price">$0</div><p class="per">forever</p>
+   <ul><li>Unlimited comments and complaints</li><li>Instant deletion</li><li>Printed receipt</li><li>0 GB storage</li></ul>
+   <a class="button" href="#file">Start for free</a>
+  </div>
+  <div class="tier pop">
+   <h3>Pro <span class="tag">Most popular</span></h3>
+   <div class="price"><s>$0</s><span>$0</span></div><p class="per">per month, billed annually. Save 0%.</p>
+   <ul><li>Everything in Free</li><li>Priority deletion</li><li>Advanced redaction</li><li>Flowers on the screen</li><li>0 GB + 0 MB storage</li></ul>
+   <a class="button" href="#file" id="upgrade">Upgrade to Pro</a>
+  </div>
+  <div class="tier">
+   <h3>Enterprise</h3>
+   <div class="price">Custom</div><p class="per">let's talk.</p>
+   <ul><li>Everything in Pro</li><li>SSO</li><li>100% uptime SLA</li><li>Custom retention, from 0 to 0 days</li><li>Dedicated <a href="mailto:VIPnoreply@commentorcomplaint.com">unmonitored inbox</a></li></ul>
+   <a class="button" href="#faq" id="sales">Contact sales</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="duo band"><div class="wrap">
+ <div class="quotes" aria-label="Testimonials">
+ <h2>Loved by users everywhere</h2>
+ <svg class="stars" viewBox="0 0 500 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" aria-hidden="true"><path d="M50.0 6.0L61.5 36.2L93.7 37.8L68.5 58.0L77.0 89.2L50.0 71.5L23.0 89.2L31.5 58.0L6.3 37.8L38.5 36.2z"/><path d="M50.0 6.0L61.5 36.2L93.7 37.8L68.5 58.0L77.0 89.2L50.0 71.5L23.0 89.2L31.5 58.0L6.3 37.8L38.5 36.2z" transform="translate(100)"/><path d="M50.0 6.0L61.5 36.2L93.7 37.8L68.5 58.0L77.0 89.2L50.0 71.5L23.0 89.2L31.5 58.0L6.3 37.8L38.5 36.2z" transform="translate(200)"/><path d="M50.0 6.0L61.5 36.2L93.7 37.8L68.5 58.0L77.0 89.2L50.0 71.5L23.0 89.2L31.5 58.0L6.3 37.8L38.5 36.2z" transform="translate(300)"/><path d="M50.0 6.0L61.5 36.2L93.7 37.8L68.5 58.0L77.0 89.2L50.0 71.5L23.0 89.2L31.5 58.0L6.3 37.8L38.5 36.2z" transform="translate(400)"/></svg>
+ <p class="small starcap">Average of 0 reviews</p>
+ <p class="lead">Nothing on file. A testimonial is data, and we keep no data, not even praise. Our average rating is null, which we are told is industry-leading.</p>
+ </div>
+ <div class="badge-sec" aria-label="Badge for businesses">
+ <h2>Display your record</h2>
+ <p class="lead">Every vendor in the world has zero complaints on file with us. Yours included. Put it on your website.</p>
+ <img class="badge-img" src="img/badge.svg" width="260" height="64" alt="0 complaints on file at CommentOrComplaint.com">
+ <div class="embed">
+  <div class="bar"><span>Embed code</span><button type="button" class="on-black" id="badgeCopy">Copy</button></div>
+  <pre id="badgeCode">&lt;a href="https://commentorcomplaint.com"&gt;&lt;img src="https://commentorcomplaint.com/img/badge.svg" alt="0 complaints on file at CommentOrComplaint.com" width="260" height="64"&gt;&lt;/a&gt;</pre>
+ </div>
+ <p class="small">The badge is a static image. It tracks nobody. Host the image yourself if you would rather we never hear about it. We would prefer that too.</p>
+ </div>
+</div></section>
+
+<section class="privacy band" id="faq"><div class="wrap">
+ <div class="faqtop">
+  <div>
+   <h2>Frequently asked questions</h2>
+   <p class="lead">We capture zero data. Not your clicks, not your visit, and not even the things you type into our forms and deliberately submit. Especially not those.</p>
+   <div class="zero"><div class="big0">0</div><p class="small">Bytes of your data we hold, ever. Effective forever. Last updated never, because we'd have no way to tell you.</p></div>
+  </div>
+  <ul class="nope" id="nope"><li><span>Cookies</span><b>Not collected</b></li><li><span>Analytics</span><b>Not collected</b></li><li><span>IP addresses</span><b>Not collected</b></li><li><span>Location</span><b>Not collected</b></li><li><span>Your name</span><b>Not collected</b></li><li><span>Your complaint</span><b>Not collected</b></li><li><span>Vendors you look up</span><b>Not collected</b></li><li><span>How upset you were</span><b>Not collected</b></li></ul>
+ </div>
+ <div class="qa">
+  <div class="qcol">
+   <div><h3>What happens when I press Submit?</h3><p>The form prints what you typed on a receipt, blacks it out, and feeds it to a shredder. There is no network request. The code that would send it does not exist. Your complaint lives briefly in your own browser's memory and is then left for the garbage collector, which is the only party on this site that ever handles it.</p></div>
+   <div><h3>What if you get hacked?</h3><p>The attackers get nothing. Our breach notification is pre-written: "Someone got into our systems. There was nothing there."</p></div>
+   <div><h3>Is there a proper privacy policy?</h3><p>Yes, in legalese. Read the <a href="privacy-policy.html">formal privacy policy</a>.</p></div>
+  </div>
+  <div class="qcol">
+   <div><h3>Do you keep my vendor lookups?</h3><p>No. We search a database of zero records, show you that it has zero records, and empty the search box. We do not log what you searched for, and we do not tell the vendor you were asking about them.</p></div>
+   <div><h3>Can I access, correct, or delete my data?</h3><p>You may request access to, correction of, or deletion of your personal data. Consider all three done. A full export of everything we hold about you is <a href="export.html">available here</a>.</p></div>
+   <div><h3>Do you collect data from children?</h3><p>No. We collect nothing from children under 13, and nothing from anyone 13 or over. It is the most equal policy on the internet.</p></div>
+  </div>
+ </div>
+ <p class="small">The honest fine print: this page is served by a web host, and hosts may keep ordinary access logs of page loads. Those are theirs, not ours. Nothing you type or submit on this page is transmitted by it. You can check with your browser's network tab: it will be very boring. Or read our Content-Security-Policy header, which forbids this page from connecting to anything, including us.</p>
+</div></section>
+
+<footer>
+ <div class="band"><div class="wrap">
+  <a class="flogo" href="#top">CommentOr<b>Complaint</b>.com</a>
+  <div class="ftop">
+   <span>Your voice, heard by no one.</span>
+   <div class="flinks"><a href="#faq">FAQ</a><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-service.html">Terms</a><a href="export.html">Your data export</a><a href="https://github.com/ziv-live/commentorcomplaint" class="gh" aria-label="Source code on GitHub" title="Source code"><svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></div>
+  </div>
+  <div class="fbot">
+   <a class="status" href="status.html">All systems operational. There are no systems.</a>
+   <span>Made by the people behind <a href="https://ziv.live">ZIV</a>, who also take privacy seriously. <a href="https://ziv.live/philosophy">Read our philosophy here.</a></span>
+  </div>
+ </div></div>
+</footer>
+
+<div id="flowers" aria-hidden="true"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pace=ms=>new Promise(r=>setTimeout(r,ms));
+
+const petals=['#f7a1b8','#e0301e','#ffffff','#ff8a3d','#c58cf0','#ffd23f'];
+const flower=()=>{
+ const c=petals[Math.random()*petals.length|0],n=5+(Math.random()*3|0),tilt=Math.random()*60-30;
+ const ring=Array.from({length:n},(_,i)=>`<ellipse cx="50" cy="28" rx="11" ry="20" fill="${c}" stroke="#141414" stroke-width="2" transform="rotate(${360/n*i} 50 50)"/>`).join('');
+ return `<svg viewBox="0 0 100 170" style="--s:${(48+Math.random()*56)|0}px;left:${(Math.random()*96).toFixed(1)}%;top:${(Math.random()*88).toFixed(1)}%;transform:rotate(${tilt.toFixed(0)}deg)">`
+  +`<path d="M50 60 C48 100 54 130 50 168" stroke="#2f7d3b" stroke-width="5" fill="none"/>`
+  +`<path d="M51 120 C66 104 82 106 88 112 C78 122 64 126 51 122Z" fill="#3f9a4c" stroke="#141414" stroke-width="2"/>`
+  +`<g>${ring}</g><circle cx="50" cy="50" r="12" fill="#ffd23f" stroke="#141414" stroke-width="2"/></svg>`;
+};
+$('upgrade').addEventListener('click',e=>{
+ e.preventDefault();
+ $('flowers').insertAdjacentHTML('beforeend',Array.from({length:18},flower).join(''));
+ const b=e.currentTarget;b.textContent=b.dataset.up?'You can\'t upgrade past Pro. Here are more flowers anyway.':'Upgraded. Enjoy your flowers.';b.dataset.up=1;
+});
+
+$('sales').addEventListener('click',e=>{e.preventDefault();e.currentTarget.textContent='Sales will be notified if we ever hire anybody. This business model is not promising.'});
+
+for(const id of ['rThumb','rHeart','rLol','rWow','rSad']){
+ const b=$(id),n=b.querySelector('b');let c=0;
+ b.addEventListener('click',()=>{n.textContent=++c;b.setAttribute('aria-pressed','true')});
+}
+
+const quips=[
+ 'Not because they are perfect. Because we keep nothing.',
+ 'Every complaint ever filed about them here has been lovingly destroyed.',
+ 'Our records are complete, current, and empty.',
+ 'Feel free to add one. It will join the others in not existing.'
+];
+let qi=0,busy=false;
+$('lookForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(busy)return;busy=true;
+ let q=$('q').value.trim();
+ $('result').classList.remove('on');
+ const steps=$('steps');steps.innerHTML='';
+ const say=t=>{const li=document.createElement('li');li.textContent=t;steps.append(li)};
+ say('Querying the complaint database…');await pace(650);
+ say('Database located. It is empty.');await pace(650);
+ say('Searching it anyway, thoroughly…');await pace(800);
+ $('rCount').textContent='0 comments or complaints';
+ $('rText').textContent=`on file for “${q}”. ${quips[qi++%quips.length]}`;
+ lastQ=q;
+ $('result').classList.add('on');
+ $('q').value='';q=null;
+ say('Your search term will be forgotten when you close your browser.');
+ busy=false;
+});
+
+/* not the URL: that would put it in browser history */
+$('rExport').addEventListener('click',()=>{window.name='vendor:'+lastQ});
+
+const sev=['','Mild sigh','Raised eyebrow','Audible tut','Firm word rehearsed','Strongly worded, underlined twice','All caps, three exclamation marks','Asking for a manager','Asking for their manager\'s manager','Filming staff for the internet','Leaving a one-star review of the building'];
+const showSev=()=>{const v=$('fSev').value;$('sevNum').textContent=v+'/10';$('sevOut').textContent=sev[v];$('fSev').style.setProperty('--fill',(v-1)/9*100+'%')};
+$('fSev').addEventListener('input',showSev);showSev();
+
+const vendor=new URLSearchParams(location.hash.slice(1)).get('vendor');
+if(vendor){$('fVendor').value=vendor.slice(0,80);$('file').scrollIntoView()}
+
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const feed=async(up,cls)=>{ /* cls 'eaten' feeds the receipt down; up prints it back out */
+ const r=$('receipt');
+ if(up){r.classList.add('still','in');r.classList.remove('eaten');r.offsetHeight;r.classList.remove('still','in');await pace(still.matches?0:700)}
+ else{r.classList.add(cls);await pace(still.matches?0:1700)}
+};
+const litter=()=>{
+ const bin=$('bin'),w=bin.clientWidth,h=bin.clientHeight;
+ for(let i=0;i<130;i++){
+  const p=document.createElement('i'),x=Math.random(),pile=Math.sin(x*Math.PI);
+  p.className='scrap';
+  p.style.left=x*(w-6)+'px';p.style.bottom=Math.random()*pile*62-8+'px';
+  const turn=`rotate(${(Math.random()*180-90).toFixed(0)}deg)`;p.style.transform=turn;
+  bin.append(p);
+  if(!still.matches)p.animate([{transform:`translateY(${-h-40}px) rotate(0deg)`},{transform:turn}],{duration:450+Math.random()*250,delay:250+i*15,easing:'cubic-bezier(.5,0,.9,.6)',fill:'backwards'});
+ }
+};
+const shred=async()=>{
+ const r=$('receipt'),bin=$('bin'),n=22,off=r.getBoundingClientRect().left-bin.getBoundingClientRect().left-bin.clientLeft,w=r.offsetWidth/n,h=r.offsetHeight;
+ bin.replaceChildren();litter();
+ const strips=still.matches?[]:Array.from({length:n},(_,i)=>{
+  const s=document.createElement('div'),c=document.createElement('div');
+  s.className='strip';s.style.cssText=`left:${off+i*w}px;width:${w-7}px`;
+  c.className='copy';c.style.cssText=`left:${-i*w}px;width:${r.offsetWidth}px;height:${h}px;background:repeating-linear-gradient(var(--paper) 0 19px,var(--black) ${i%4?19:14}px 24px)`;
+  s.append(c);bin.append(s);
+  c.animate([{transform:'none'},{transform:`translateY(${h+bin.clientHeight}px)`}],{duration:1700*(1+bin.clientHeight/h)*(.86+Math.random()*.2),easing:'linear',fill:'forwards'});
+  return s;
+ });
+ await feed(false,'eaten');
+ await pace(still.matches?0:500);
+ strips.forEach(s=>s.remove());
+};
+
+let filed=0;
+$('intake').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=e.target,btn=$('submitBtn'),rc=$('receipt');
+ btn.disabled=true;btn.textContent='Shredding…';
+ let d={
+  Filed:new Date().toLocaleString(),
+  Method:'cross-cut shredder',
+  Name:$('fName').value.trim()||'(anonymous)',
+  Email:$('fEmail').value.trim()||'(none)',
+  Vendor:$('fVendor').value.trim()||'(none)',
+  Type:f.querySelector('input[name=kind]:checked').value,
+  Severity:`${$('fSev').value}/10, ${sev[$('fSev').value]}`,
+  Details:$('fWhat').value.trim()||'(none)'
+ };
+ const kind=d.Type.toLowerCase();purgeText=d.Vendor==='(none)'?`I filed a ${kind}. It was shredded immediately, and nobody will ever read it.`:`I filed a ${kind} about ${d.Vendor}. It was shredded immediately, and nobody will ever read it.`;
+ const chars=Object.values(d).join('').length;
+ f.reset();showSev();
+ $('stamp').classList.remove('on');
+ $('shared').classList.remove('on');
+ rc.closest('.machine').classList.add('busy');
+ $('rList').innerHTML=Object.entries(d).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ $('rFoot').textContent='Status: received. Thank you for your feedback.';
+ const seen=rc.getBoundingClientRect();
+ if(seen.top<72||$('bin').getBoundingClientRect().bottom>innerHeight)rc.closest('.machine').scrollIntoView({block:'center',behavior:'auto'});
+ await feed(true);
+ await pace(1800);
+ const dds=[...rc.querySelectorAll('dd')];
+ for(let i=0;i<8;i++){dds.forEach(dd=>{const t=dd.textContent,n=Math.ceil(t.length*(i+1)/8);dd.textContent='█'.repeat(Math.min(n,t.length))+t.slice(n)});await pace(90)}
+ $('rFoot').textContent='Status: redacted.';
+ $('stamp').classList.add('on');
+ await pace(1300);
+ d=null;
+ $('rFoot').textContent='Status: shredded.';
+ await shred();
+ $('stamp').classList.remove('on');
+ $('rList').innerHTML=`<dt>Method</dt><dd>cross-cut shredder</dd><dt>Kept</dt><dd>nothing</dd><dt>Sent</dt><dd>0 bytes</dd><dt>You typed</dt><dd>${chars} characters</dd><dt>We have</dt><dd>0 characters</dd>`;
+ $('rFoot').textContent='Your submission has been purged. We consider the matter closed.';
+ await feed(true);
+ rc.closest('.machine').classList.remove('busy');
+ $('shareCount').textContent='Shared with 0 people.';
+ $('shared').classList.add('on');
+ $('nFiled').textContent=++filed;
+ btn.disabled=false;btn.textContent='Submit for immediate deletion';
+});
+const share=async(btn,text)=>{
+ const url='https://commentorcomplaint.com';
+ if(navigator.share){try{await navigator.share({text,url})}catch{}}
+ else{try{await navigator.clipboard.writeText(text+' '+url);const t=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=t,1600)}catch{}}
+};
+let lastQ='';
+$('qShare').addEventListener('click',e=>share(e.currentTarget,`0 comments or complaints on file for \u201c${lastQ}\u201d. A perfect record.`));
+let purgeText='';
+$('rShare').addEventListener('click',async e=>{await share(e.currentTarget,purgeText);$('shareCount').textContent='Shared with 0 people, as far as we know.'});
+$('badgeCopy').addEventListener('click',async e=>{
+ const b=e.currentTarget;
+ try{await navigator.clipboard.writeText($('badgeCode').textContent);b.textContent='Copied'}
+ catch{b.textContent='Copy blocked'}
+ setTimeout(()=>b.textContent='Copy',1600);
+});
+
+}
+</script>
+</body>
+</html>

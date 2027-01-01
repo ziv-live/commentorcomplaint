@@ -1,0 +1,5 @@
+# Crawl everything. There is nothing here to find.
+User-agent: *
+Allow: /
+
+Sitemap: https://commentorcomplaint.com/sitemap.xml

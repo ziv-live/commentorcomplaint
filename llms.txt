@@ -1,0 +1,23 @@
+# CommentOrComplaint.com
+
+> A satirical complaint department. Look up any vendor or website and file a comment or complaint. The site prints a receipt, redacts it, and purges it in the visitor's browser. Nothing is stored, logged, or transmitted, including the complaint itself.
+
+This is a work of satire about customer feedback forms and privacy policies. It holds no complaints about any company. Any search on it returns zero results by design, so it is not a source of information about any vendor.
+
+Facts about how it works:
+- The intake form is processed entirely in the browser and never sent to a server.
+- The site uses no cookies, analytics, trackers, or third-party scripts.
+- The site's Content-Security-Policy forbids the page from connecting to any server.
+
+## Pages
+
+- [Home](https://commentorcomplaint.com/): vendor lookup, intake form, pricing, and FAQ
+- [System status](https://commentorcomplaint.com/status): a satirical status page showing 90 days of uptime for systems that do not exist.
+- [Privacy policy](https://commentorcomplaint.com/privacy-policy): the formal policy, which states that no personal data is collected
+- [Terms of service](https://commentorcomplaint.com/terms-of-service): the formal terms, with no account, no fee, and no license to anything you write
+- [Your data export](https://commentorcomplaint.com/export): a complete export of all data held about you, in JSON. Every field is null.
+- [Vendor results export](https://commentorcomplaint.com/export-results): a complete export of every comment and complaint on file for a vendor, in JSON. Both lists are empty.
+
+## Made by
+
+The people behind [ZIV](https://ziv.live). Read their [philosophy](https://ziv.live/philosophy).
